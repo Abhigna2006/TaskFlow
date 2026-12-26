@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TaskFlow · Team scheduler</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><i>✓</i> TaskFlow</strong>
+        <div>
+          <button id="board" class="selected">Board</button
+          ><button id="analytics">Analytics</button
+          ><button id="timeline">Timeline</button>
+        </div>
+        <span id="mode">Java workspace</span>
+      </nav>
+    </header>
+    <main>
+      <div class="row intro">
+        <div>
+          <small>ENGINEERING &nbsp; / &nbsp; SPRINT 01</small>
+          <h1>Team workspace</h1>
+        </div>
+        <div>
+          <button id="add">＋ New task</button>
+          <button id="schedule" class="primary">
+            ▷ &nbsp; Preview schedule
+          </button>
+        </div>
+      </div>
+      <div id="stats"></div>
+      <p id="notice" role="status">Loading tasks…</p>
+      <div class="row" id="filters">
+        <input
+          type="search"
+          id="search"
+          placeholder="Search tasks or owners"
+          aria-label="Search tasks"
+        /><select id="priority" aria-label="Priority">
+          <option value="">All priorities</option>
+          <option value="1">High</option>
+          <option value="2">Medium</option>
+          <option value="3">Low</option>
+        </select>
+      </div>
+      <aside>
+        <b>Capacity per person</b>
+        <input
+          id="limit"
+          aria-label="Hours per person"
+          type="number"
+          min="1"
+          max="40"
+          required
+          value="12"
+        />
+        hours
+        <span>
+          Asha · Frontend / Testing &nbsp; Dev · Backend / Testing &nbsp; Noor ·
+          Frontend / Backend</span
+        >
+      </aside>
+      <section id="content"></section>
+      <footer>
+        Priority first, then earliest deadline, then lowest task ID. Assignments
+        balance active hours across three teammates.
+      </footer>
+    </main>
+    <dialog>
+      <form>
+        <div class="row">
+          <h2>New task</h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <label
+          >Task name<input
+            required
+            maxlength="100"
+            name="title"
+            placeholder="e.g. Test the login API"
+        /></label>
+        <div class="pair">
+          <label
+            >Priority<select name="priority">
+              <option value="1">High</option>
+              <option value="2">Medium</option>
+              <option value="3">Low</option>
+            </select></label
+          ><label
+            >Estimated hours<input
+              type="number"
+              name="hours"
+              min="1"
+              max="40"
+              required
+          /></label>
+        </div>
+        <label>Deadline<input type="date" required name="due" /></label
+        ><label
+          >Required skill<select name="skill">
+            <option>General</option>
+            <option>Frontend</option>
+            <option>Backend</option>
+            <option>Testing</option>
+          </select></label
+        ><label>Prerequisites</label>
+        <div id="checks"></div>
+        <label></label><button class="primary">Save task</button>
+      </form>
+    </dialog>
+    <dialog id="plan"></dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

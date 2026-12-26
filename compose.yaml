@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: taskflow
+      MYSQL_USER: taskflow
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Add DB_PASSWORD to .env}
+    volumes: ["tasks:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin","ping","-h127.0.0.1"]
+      interval: 5s
+      retries: 35
+  web:
+    build: .
+    ports: ["127.0.0.1:4190:4190"]
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/taskflow?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: taskflow
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  tasks:

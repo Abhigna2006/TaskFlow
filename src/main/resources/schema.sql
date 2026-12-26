@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS tasks (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ title VARCHAR(100) NOT NULL,
+ priority INT NOT NULL,
+ due DATE NOT NULL,
+ hours INT NOT NULL,
+ dependency INT NOT NULL,
+ status VARCHAR(12) NOT NULL,
+ owner VARCHAR(30) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS prerequisites (
+ task_id INT NOT NULL, parent_id INT NOT NULL, PRIMARY KEY(task_id,parent_id),
+ FOREIGN KEY(task_id) REFERENCES tasks(id) ON DELETE CASCADE,
+ FOREIGN KEY(parent_id) REFERENCES tasks(id)
+);
+CREATE TABLE IF NOT EXISTS skills (
+ task_id INT PRIMARY KEY, skill VARCHAR(20) NOT NULL,
+ FOREIGN KEY(task_id) REFERENCES tasks(id) ON DELETE CASCADE
+);
